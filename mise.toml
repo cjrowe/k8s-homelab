@@ -1,0 +1,27 @@
+[tools]
+docker-cli = "latest"
+kind = "latest"
+kubectl = "latest"
+
+[shell_alias]
+k = "kubectl"
+
+# `mise activate` evaluates this in the current shell on entering the repo,
+# after the alias above is set.
+[[hooks.enter]]
+shell = "bash"
+script = """
+source <(kubectl completion bash)
+if alias k >/dev/null 2>&1; then
+  complete -o default -F __start_kubectl k
+fi
+"""
+
+[[hooks.enter]]
+shell = "zsh"
+script = """
+source <(kubectl completion zsh)
+if alias k >/dev/null 2>&1; then
+  compdef __start_kubectl k
+fi
+"""

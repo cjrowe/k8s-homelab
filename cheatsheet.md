@@ -8,6 +8,8 @@ Add only what you had to look up; bookmark the kubernetes.io page you used.
 
 ## Shell setup
 
+Locally, `mise activate` loads the `k` alias and kubectl completion from [`mise.toml`](mise.toml) when you enter this repo. On the exam node, set it yourself:
+
 ```bash
 alias k=kubectl
 source <(kubectl completion bash)
